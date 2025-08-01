@@ -1,0 +1,12 @@
+# Ambiente virtuale
+venv/
+
+# Database SQLite
+*.db
+
+# File Python compilati
+__pycache__/
+*.pyc
+
+# Certificati SSL
+*.pem

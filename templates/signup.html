@@ -1,0 +1,81 @@
+{% extends 'layout.html' %}
+
+{% block content %}
+    <div class="card-wrapper">
+        <div class="card">
+            <h1 class="center">Create an Account</h1>
+            <form id="signupForm">
+                <label for="name">Name:</label>
+                <input type="text" name="name" id="name" required>
+
+                <label for="email">Email:</label>
+                <input type="email" name="email" id="email" required>
+
+                <label for="password">Password:</label>
+                <input type="password" name="password" id="password" required>
+
+                <p class="error error--hidden"></p>
+
+                <input type="submit" value="Sign Up" class="btn">
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("signupForm").addEventListener("submit", function(event) {
+            event.preventDefault() // Evita il refresh della pagina
+
+            let name = document.getElementById("name").value.trim();
+            let email = document.getElementById("email").value.trim().toLowerCase();
+            let password = document.getElementById("password").value.trim();
+            let errorDiv = document.querySelector(".error");
+
+            // Funzione per mostrare errori
+            function showError(message) {
+                errorDiv.textContent = message;
+                errorDiv.classList.remove("error--hidden");
+            }
+
+            // Controllo campi obbligatori
+            if (!name || !email || !password) {
+                showError("Please fill all fields");
+                return;
+            }
+
+            // Controllo email con regex
+            let emailRegex = /^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$/;
+            if (!emailRegex.test(email)) {
+                showError("Invalid email format");
+                return;
+            }
+
+            // Controllo password (almeno 6 caratteri)
+            if (password.length < 6) {
+                showError("Password must be at least 6 characters");
+                return;
+            }
+
+            let formData = { name, email, password };
+
+            fetch("{{ url_for('user.registration') }}", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(formData)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                        document.querySelector(".error").textContent = data.error;
+                        document.querySelector(".error").classList.remove("error--hidden");
+                } else {
+                    window.location.href = "/review/"; // Reindirizza alla pagina review
+                }
+            })
+            .catch(error => console.error("Error:", error));
+        });
+    </script>
+
+{% endblock %}
+
