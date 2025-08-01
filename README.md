@@ -45,7 +45,7 @@ Tra le librerie principali, ci sono:
 Il database SQLite è salvato nel file **usersDB.db** . 
 
 Se il programma viene eseguito per la prima volta, il database non esiste. Quindi:
-- eseguire il file  **database.py**. In questo modo verranno creati il file **usersDB.db** e la tabella **users** .
+- eseguire il file **database.py**. In questo modo verranno creati il file **usersDB.db** e la tabella **users** .
 
 Per visualizzare le tabelle presenti nel DB eseguire:
 ```
@@ -73,6 +73,19 @@ per generare un certificato autofirmato.
 Dopo aver eseguito il comando, vengono richieste alcune informazioni per il certificato, come il nome del paese, il nome dell'organizzazione, ecc.
 
 Terminata l'esecuzione del comando, verranno generati due file, **nome_certificato.pem** e **nome_chiave.pem** .
+
+## Interfaccia Web (HTML & CSS)
+Oltre alla REST API, il progetto include anche una semplice interfaccia grafica in **HTML** e **CSS** utilizzata per testare il funzionamento dell'applicazione.
+
+Questa interfaccia non è pensata come frontend definitivo, ma rappresenta un rapido strumento per verificare il corretto funzionamento del backend. I file principali si trovano nelle cartelle:
+- **/static** --> Contiene i file CSS
+- **/templates** --> Contiene i file HTML
+
+L'interfaccia utilizza anche **JavaScript** per gestire l'interattività lato client. In particolare, è usato per:
+- **Validare i dati lato client** prima di inviarli al server (es. eseguendo controlli sul formato dell'email, lunghezza minima della password).
+- **Inviare dati al backend** tramite Fetch API senza ricaricare la pagina, attraverso richieste HTTP asincrone (AJAX).
+- **Gestire le risposte dal server** per mostrare messaggi di errore o di conformità all'utente.
+- **Reindirizamento automatico** verso altre pagine dopo che l'operazione si è conclusa con successo (es. registrazione o login).
 
 ## Avvio del server
 Una volta creato il certificato e il database:
